@@ -1,5 +1,5 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <application android:label="Kiếm hiệp 2009" android:theme="@android:style/Theme.Material.NoActionBar.Fullscreen" android:allowBackup="true" android:usesCleartextTraffic="false" android:icon="@android:drawable/ic_menu_compass">
+    <application android:label="Kiếm hiệp · Đào Khê" android:theme="@android:style/Theme.Material.NoActionBar.Fullscreen" android:allowBackup="true" android:usesCleartextTraffic="false" android:icon="@drawable/ic_daokhe">
         <activity android:name=".MainActivity" android:exported="true" android:screenOrientation="sensorLandscape" android:configChanges="orientation|screenSize|keyboardHidden">
             <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
         </activity>
