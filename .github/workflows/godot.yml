@@ -23,8 +23,8 @@ jobs:
           sudo install /tmp/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64 /usr/local/bin/godot
           curl -fL --retry 3 "$BASE/Godot_v${GODOT_VERSION}-stable_export_templates.tpz" -o /tmp/templates.zip
           mkdir -p "$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.stable"
-          unzip -q /tmp/templates.zip 'templates/android*' -d /tmp/godot
-          cp /tmp/godot/templates/android* "$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.stable/"
+          unzip -q /tmp/templates.zip 'templates/android*' 'templates/version.txt' -d /tmp/godot
+          cp /tmp/godot/templates/android* /tmp/godot/templates/version.txt "$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.stable/"
       - name: Configure Android
         run: |
           SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
@@ -45,10 +45,11 @@ jobs:
         run: |
           godot --headless --path godot --editor --import
           godot --headless --path godot --script res://world.gd --check-only
+          godot --headless --path godot --quit-after 120
       - name: Export APK
         run: |
           mkdir -p "$GITHUB_WORKSPACE/dist"
-          godot --headless --path godot --export-debug Android "$GITHUB_WORKSPACE/dist/Kiem-Hiep-v0.2.apk"
+          godot --headless --verbose --path godot --export-debug Android "$GITHUB_WORKSPACE/dist/Kiem-Hiep-v0.2.apk"
           test -s dist/Kiem-Hiep-v0.2.apk
       - uses: actions/upload-artifact@v4
         with:
